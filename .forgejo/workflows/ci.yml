@@ -1,0 +1,25 @@
+# Tests du bot. Renovate ne fusionne seul que si ce contrôle est vert.
+# Les images sont toujours construites par GitHub (.github/workflows/docker.yml, sur la copie GitHub).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: docker
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python et dépendances
+        run: |
+          apt-get update -qq && apt-get install -y -qq python3-pip >/dev/null
+          pip install -q --break-system-packages uv
+          uv venv -q --python 3.13 /tmp/venv
+          uv pip install -q --python /tmp/venv/bin/python -r requirements.txt
+
+      - name: Tests
+        run: /tmp/venv/bin/python -m pytest tests/ -q
