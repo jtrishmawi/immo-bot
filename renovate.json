@@ -1,1 +1,6 @@
-{"$schema": "https://docs.renovatebot.com/renovate-schema.json", "extends": ["config:recommended"], "timezone": "Europe/Paris", "schedule": ["before 6am on monday"], "automergeSchedule": ["at any time"], "prConcurrentLimit": 5, "prHourlyLimit": 2, "ignoreTests": true, "packageRules": [{"description": "Automerge des mises a jour sans rupture (patch, minor, digest)", "matchUpdateTypes": ["patch", "minor", "digest"], "automerge": true, "automergeType": "pr"}, {"description": "Jamais d'automerge pour les majeures et downgrades", "matchUpdateTypes": ["major", "rollback", "bump"], "automerge": false}], "lockFileMaintenance": {"enabled": true, "automerge": true, "automergeType": "pr"}}
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "local>tarek/renovate-config"
+  ]
+}
